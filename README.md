@@ -1,4 +1,4 @@
-# MVP_and_latent_trait
+# MVP_and_LC_LT_sim_study
 
 Stan models and accompanying documentation for:
 
