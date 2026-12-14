@@ -1,0 +1,53 @@
+================================================================================ 
+SIMULATION STUDY SUMMARY REPORT
+Generated: 2025-08-19 18:54:59 
+================================================================================ 
+
+OVERALL SUMMARY
+---------------------------------------- 
+Total scenarios: 64 
+Scenarios meeting MCSE target: NA 
+Average simulations per scenario: NA 
+Total simulations run: NA 
+
+
+ LC_MVP MODEL RESULTS
+---------------------------------------- 
+Number of scenarios: 32 
+Average RMSE (Se): 0.0752 
+Average RMSE (Sp): 0.022 
+Average Coverage (Se): 92.88 %
+Average Coverage (Sp): 87.54 %
+
+Best performing priors by DGM (based on RMSE):
+ DGM      prior_name avg_RMSE_Se avg_RMSE_Sp
+   1        LKJ_24_4  0.05835878  0.02042197
+   2 TruncLKJ_10_1.5  0.05442714  0.02617290
+   3 TruncLKJ_10_1.5  0.06575426  0.02726360
+   4 TruncLKJ_10_1.5  0.05786196  0.02460454
+   5 TruncLKJ_10_1.5  0.05234370  0.02362051
+   6      LKJ_10_1.5  0.06913746  0.02564909
+
+ latent_trait MODEL RESULTS
+---------------------------------------- 
+Number of scenarios: 32 
+Average RMSE (Se): NA 
+Average RMSE (Sp): NA 
+Average Coverage (Se): NA %
+Average Coverage (Sp): NA %
+
+Best performing priors by DGM (based on RMSE):
+ DGM                                   prior_name avg_RMSE_Se avg_RMSE_Sp
+   1            Weibull_1.45_0.881_and_1.59_0.468  0.05893676   0.1614359
+   2 Weibull_1.45_0.881_and_1.59_0.468_with_zeros  0.05579143   0.1162131
+   3            Weibull_1.45_0.881_and_1.59_0.468  0.04576931   0.1486117
+   4            Weibull_1.45_0.881_and_1.59_0.468  0.04675965   0.1694601
+   5 Weibull_1.45_0.881_and_1.59_0.468_with_zeros  0.05729191   0.1309329
+   6            Weibull_1.45_0.881_and_1.59_0.468  0.14720839   0.1142235
+
+
+SCENARIOS REQUIRING ADDITIONAL SIMULATIONS
+---------------------------------------- 
+ scenario_id DGM   model_type prior_name n_sims min_sims_needed
+          18   2 latent_trait   unif_0_5     29             431
+           6   1 latent_trait   unif_0_5     60             281

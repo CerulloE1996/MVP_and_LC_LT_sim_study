@@ -173,7 +173,7 @@ corr_normal_prior_sd[[2]] <-  array(0.25, dim = c(n_tests, n_tests))
               prior_mean_vec[1,2] = +0.40 ;   prior_sd_vec[1,2] = 0.375
    
           
-       if (Model_type == "MVP_LC") {
+       if (Model_type %in% c("LC_MVP_via_Stan", "MVP_LC")) {
          
               beta_prior_mean_vec <- beta_prior_sd_vec <-  list()
               for (c in 1:n_class) {
@@ -230,14 +230,6 @@ corr_normal_prior_sd[[2]] <-  array(0.25, dim = c(n_tests, n_tests))
       
       
       
-
-
-
-
-
-
-
-
 
 
 
