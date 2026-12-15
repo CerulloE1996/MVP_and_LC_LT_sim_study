@@ -2903,23 +2903,6 @@ prior_analysis <- analyze_Se_Sp_prior(
 )
 
 prior_analysis$plots$density
-Test 1 - SENSITIVITY:
-  Probit: N(0.385, 0.450)
-Probability scale:
-  Mean: 0.638 (SD: 0.153)
-2.5%: 0.313
-50%:  0.649
-97.5%: 0.895
-
-Test 1 - SPECIFICITY:
-  Probit: N(2.330, 0.500)
-Probability scale:
-  Mean: 0.982 (SD: 0.025)
-2.5%: 0.914
-50%:  0.990
-97.5%: 1.000
-
-
 
 # Se - tests 2-5 - DGM's 1-5:
 prior_analysis <- analyze_Se_Sp_prior(
@@ -2933,24 +2916,6 @@ prior_analysis <- analyze_Se_Sp_prior(
   make_plot = TRUE,
   plot_title = "DGM 1 Priors"
 )
-
-
-Test 1 - SENSITIVITY:
-  Probit: N(0.500, 0.550)
-Probability scale:
-  Mean: 0.669 (SD: 0.178)
-2.5%: 0.280
-50%:  0.693
-97.5%: 0.942
-
-Test 1 - SPECIFICITY:
-  Probit: N(1.250, 0.500)
-Probability scale:
-  Mean: 0.869 (SD: 0.100)
-2.5%: 0.609
-50%:  0.897
-97.5%: 0.987
-# > 
 
 
 # 
