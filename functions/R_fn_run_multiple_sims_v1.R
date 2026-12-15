@@ -1058,7 +1058,7 @@ run_multiple_sims <- function( MCMC_seed,
 complete_results_list <- vector("list", total_target_sims)
 ##
 for (seed_idx in 1:total_target_sims) {
-  # Use the same filename pattern as when you save individual seeds
+  ## Use the same filename pattern as saved individual seeds
   seed_file <- file.path(output_dir,
                          paste0("seed_", seed_idx, "_", file_name_string, "_results_list.RDS"))
   if (file.exists(seed_file)) {

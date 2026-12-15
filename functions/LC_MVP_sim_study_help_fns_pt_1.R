@@ -402,7 +402,7 @@ create_summary_row <- function(result,
           avg_abs_bias_Sp = mean(metrics_tibble$abs_Bias_Sp),
           avg_abs_bias_prev = mean(metrics_tibble$abs_Bias_prev),
           
-          # You might also want max values:
+          ## Optional max values:
           max_abs_bias_Se = max(metrics_tibble$abs_Bias_Se),
           max_abs_bias_Sp = max(metrics_tibble$abs_Bias_Sp),
           max_abs_bias_prev = max(metrics_tibble$abs_Bias_prev),

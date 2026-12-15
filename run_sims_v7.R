@@ -750,7 +750,7 @@ for (prior_name_value in prior_name_value_vec) {
         
         # BATCH CONFIGURATION - CHUNK THE SIMULATIONS, NOT THE WORKERS!
          # sims_per_batch <- 200  # Run 200 simulations per batch (adjust this!)
-        # sims_per_batch <- 300  # Increase if you want larger batches
+        # sims_per_batch <- 300  ## larger batch size
         # sims_per_batch <- 100  # Decrease if still getting RAM issues
        # sims_per_batch <- 50
         sims_per_batch <- 4 *  n_threads_to_use / n_chains_per_worker ; sims_per_batch   ### -------------------------------------------------------
@@ -769,16 +769,12 @@ for (prior_name_value in prior_name_value_vec) {
           
           if (!exists("root_MCMC_seed")) root_MCMC_seed <- 123
           
-          minimal_env <- new.env()
-          ##
-          minimal_env$run_multiple_sims
-          minimal_env$root_MCMC_seed <- root_MCMC_seed
-          minimal_env$sim_study_dir <- sim_study_dir
-          minimal_env$n_chains_per_worker <- n_chains_per_worker
-          minimal_env$N <- N
-          minimal_env$DGM_value <- DGM_value
-          ##
-          minimal_env$run_matrix_filtered <- run_matrix_filtered
+          export_vars <- c("root_MCMC_seed",
+                           "sim_study_dir",
+                           "n_chains_per_worker",
+                           "N",
+                           "DGM_value",
+                           "run_matrix_filtered")
       }
       
       # =============================================================================
@@ -789,7 +785,7 @@ for (prior_name_value in prior_name_value_vec) {
       n_batches <- ceiling(n_sims_total / sims_per_batch)
       all_results <- list()
       
-      # Track what sim_id we should start from (if you need to skip already completed ones)
+      ## Track starting sim_id when skipping completed runs
          #
        starting_sim_offset <- 0 # Or set this based on existing completed simulations  -------------------------------------------------------
         ############     starting_sim_offset <- 50 + 200 + 500 # Or set this based on existing completed simulations  -------------------------------------------------------
@@ -831,11 +827,11 @@ for (prior_name_value in prior_name_value_vec) {
                 cat("Target not yet reached, proceeding with batch...\n")
                 
                 # FIXED: Calculate simulation range for this batch
-                # If you want to continue from where you left off:
+                ## Continue from previous max sim_id:
                 start_sim <- starting_sim_offset + (batch_id - 1) * sims_per_batch + 1
                 end_sim <- min(starting_sim_offset + batch_id * sims_per_batch, starting_sim_offset + n_sims_total)
                 
-                # OR if you want simple sequential numbering starting from 1:
+                ## Or sequential numbering starting from 1:
                 # start_sim <- (batch_id - 1) * sims_per_batch + 1
                 # end_sim <- min(batch_id * sims_per_batch, n_sims_total)
                 
@@ -913,15 +909,15 @@ for (prior_name_value in prior_name_value_vec) {
                 
                 # Export environment to all workers
                 clusterExport(cl,
-                              ls(envir = minimal_env), 
-                              envir = minimal_env)
+                              export_vars,
+                              envir = environment())
                 
                 # Run ALL 16 workers simultaneously (128 threads total!)
                 batch_results <- foreach(ii = 1:n_workers,
                                          .combine = 'list',
                                          .errorhandling = "pass") %dopar% {
                                            
-                                           on.exit(gc(), add = TRUE)
+                                           gc()
                                            
                                            # Use a different variable name to avoid conflicts
                                            sim_result <- list(worker_id = ii,
@@ -1456,7 +1452,7 @@ source(file.path(sim_study_dir, "functions", "LC_MVP_sim_study_plot_fns_CI_width
 #   "_fixZeros_", ifelse(grepl("with_zeros", prior_name_value), "TRUE", "FALSE")
 # )
 # 
-# # Check what pattern you're building:
+## Check filename pattern:
 # expected_pattern <- paste0("seed_1335_", file_name_string, "_results_list.RDS")
 # print(expected_pattern)
 # 
@@ -1805,21 +1801,21 @@ all_results <- bind_rows(all_results_N_300,
 ##
 ##  ---- Weibull prior set 1 (equiv to LKJ(24, 4) priors)
 ##
-LT_b_shape <- matrix(NA, 2, 5)  # Your Weibull shapes
+LT_b_shape <- matrix(NA, 2, 5)  ## Weibull shapes
 LT_b_shape[1, ] <- 1.59
 LT_b_shape[2, ] <- 1.45
 ##
-LT_b_scale <- matrix(NA, 2, 5)  # Your Weibull scales
+LT_b_scale <- matrix(NA, 2, 5)  ## Weibull scales
 LT_b_scale[1, ] <- 0.468
 LT_b_scale[2, ] <- 0.881
 ##
 ##  ---- Weibull prior set 2 (equiv to LKJ(10, 1.5) priors):
 ##
-LT_b_shape <- matrix(NA, 2, 5)  # Your Weibull shapes
+LT_b_shape <- matrix(NA, 2, 5)  ## Weibull shapes
 LT_b_shape[1, ] <- 1.52
 LT_b_shape[2, ] <- 1.33
 ##
-LT_b_scale <- matrix(NA, 2, 5)  # Your Weibull scales
+LT_b_scale <- matrix(NA, 2, 5)  ## Weibull scales
 LT_b_scale[1, ] <- 0.633
 LT_b_scale[2, ] <- 1.25
 
@@ -1993,12 +1989,12 @@ prior_analysis <- analyze_Se_Sp_prior(
 
  
 
-# Stan gives you all the summaries automatically!
+## Stan returns posterior summaries automatically
 # Access specific correlations like:
 # results$samples$Omega[, 1, 1, 2]  # All samples of Omega[1][1,2]
 
 # # Example 2: Find matching Weibull
-# # Say you have correlations from a truncated LKJ or something
+## Example correlations from a truncated LKJ prior
 # target_correlations <- your_correlation_samples  # Values between 0 and 1
 #
 # matching <- find_matching_weibull_stan(target_correlations)
