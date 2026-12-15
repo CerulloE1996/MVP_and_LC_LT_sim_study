@@ -4,11 +4,7 @@
 ## ---- truncated-LKJ(eta) draws -> latent-trait b of each draw -> Weibull(shape, scale) of b by Stan sampling.
 ##
 {
-      roots_of_the_work_folder <-  c("/home/enzocerullo/Documents/Work/PhD_work",
-                                     "/home/enzo/Documents/Work/PhD_work")
-      ##
-      root_of_the_work_folder <-  roots_of_the_work_folder[dir.exists(roots_of_the_work_folder)][1]
-      sim_study_dir <-  file.path(root_of_the_work_folder, "A_Sim_study_analysis")
+      sim_study_dir <-  getwd()
       n_tests <-  5
       eta <-  10 ## 10 (non-diseased) or 1.5 (diseased)
       N <-  1000

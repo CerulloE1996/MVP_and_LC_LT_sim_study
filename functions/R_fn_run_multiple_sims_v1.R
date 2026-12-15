@@ -165,18 +165,6 @@ run_multiple_sims <- function( MCMC_seed,
             
       }
         
-  
-   #  
-   # stan_mod <- cmdstanr::cmdstan_model("/home/enzocerullo/R/R-4.3.3/lib/R/library/BayesMVPsim/stan_models/latent_trait_bin_cpp_skeleton_4.stan")
-   # stan_mod$sample(data = Stan_data_list)
-   # 
-   # 
-   # Stan_model_file_path <- "/home/enzocerullo/R/R-4.3.3/lib/R/library/BayesMVPsim/stan_models/latent_trait_bin_cpp_skeleton_4.stan"
-   # 
-   # str(Stan_data_list)
-   # 
-   # options(warning.length = 8000)
-  
   ##      
   ## ---- Run simulations with different seeds:
   ##
@@ -207,8 +195,6 @@ run_multiple_sims <- function( MCMC_seed,
         model_args_list <- list(y = y)
         ##
         ## ---- INITIALIZE MODEL ----
-        ##
-        ## source("/home/enzocerullo/Documents/Work/PhD_work/R_packages/BayesMVPsim/inst/BayesMVPsim/R/R_fn_initialise_model.R")
         ##
         init_object <- BayesMVPsim:::initialise_model( Model_type =  scenario_row$model_type,  # Use model type from run_matrix
                                          ##
@@ -472,10 +458,6 @@ run_multiple_sims <- function( MCMC_seed,
             model_args_list$num_chunks <- 1
         }
         ##
-        # source("/home/enzocerullo/Documents/Work/PhD_work/R_packages/BayesMVPsim/inst/BayesMVPsim/R/R_fns_post_burnin_prep_inits.R")
-        # source("/home/enzocerullo/Documents/Work/PhD_work/R_packages/BayesMVPsim/inst/BayesMVPsim/R/R_fn_init_and_run_burnin_CHESS.R")
-        # source("/home/enzocerullo/Documents/Work/PhD_work/R_packages/BayesMVPsim/inst/BayesMVPsim/R/R_fn_sample.R")
-        ##
         # model_args_list$lb_corr
         # model_args_list$ub_corr
         # #
@@ -706,8 +688,6 @@ run_multiple_sims <- function( MCMC_seed,
         n_params_main <- model_results$init_object$n_params_main
         ##
         ## ---- CREATE SUMMARIES ----
-        ##
-        ###  source("/home/enzocerullo/Documents/Work/PhD_work/R_packages/BayesMVPsim/inst/BayesMVPsim/R/R_fn_create_summary_and_traces.R")
         ##
         model_fit_object <- BayesMVPsim:::create_summary_and_traces(  model_results = model_results,
                                                         ##
@@ -1033,7 +1013,7 @@ run_multiple_sims <- function( MCMC_seed,
                                 
                                 if (mcse_status$mcse_met) {
                                   
-                                      cat("\n✓ TARGET MCSE ACHIEVED!\n")
+                                      cat("\nTARGET MCSE ACHIEVED!\n")
                                       
                                       if (stop_early_if_target_met) {
                                         cat("Stopping early as target met.\n")

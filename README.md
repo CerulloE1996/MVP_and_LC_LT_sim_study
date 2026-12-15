@@ -14,9 +14,10 @@ Models in the simulation study are fitted using [BayesMVP](https://github.com/Ce
 - `latent_trait_b_priors_v1.stan`: Prior-matching Stan model used to derive approximate Weibull priors on the latent-trait correlation parameters matching `TruncLKJ` correlation priors.
 
 ### Main simulation runners & functions (`functions/`)
-- `run_sims_v6.R`, `run_sims_v7.R`: Main batch simulation runners across all data-generating mechanisms (DGMs 1--5), sample sizes, and prior specifications.
+- `run_sims_v6.R`, `run_sims_v7.R`: Main batch simulation runners across all data-generating mechanisms (DGMs 1--5), sample sizes, and prior specifications (run from the repository root directory).
 - `functions/R_fn_run_multiple_sims_v1.R`: Core multi-replicate simulation driver calling `BayesMVP`.
-- `functions/R_fn_load_data_binary_LC_MVP_sim.R`: Generates simulated binary test-accuracy datasets across all DGMs and sample sizes.
+- `functions/R_fn_sim_run_time_estimation.R`: Runtime estimation utilities sourced by the simulation runners.
+- `functions/R_fn_load_data_binary_LC_MVP_sim.R`, `load_data_binary_LC_MVP_sim.R`: Generate simulated binary test-accuracy datasets across all DGMs and sample sizes.
 - `functions/R_fn_prep_LC_MVP_prior_scenarios.R`: Builds all `2LC-MVP` (`TruncLKJ` / Pinkney constrained correlation priors) and latent trait (`LT`) prior scenarios.
 - `functions/LC_MVP_sim_study_help_fns_pt_1.R`, `functions/LC_MVP_sim_study_help_fns_summary.R`: Aggregates replicate outputs into bias, RMSE, coverage, credible interval width, and correlation recovery summary tables.
 - `functions/LC_MVP_sim_study_plot_fns_RMSE_bias.R`, `functions/LC_MVP_sim_study_plot_fns_coverage.R`, `functions/LC_MVP_sim_study_plot_fns_CI_width.R`, `functions/LC_MVP_sim_study_plot_fns_CI_width_and_coverage.R`: Generates all manuscript and appendix figures (`figures/`).
